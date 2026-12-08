@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wisecow-ingress
+  namespace: wisecow
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - a90d5f04399d541d5a8e04275f832486-1426783965.ap-south-1.elb.amazonaws.com
+      secretName: wisecow-tls
+  rules:
+    - host: a90d5f04399d541d5a8e04275f832486-1426783965.ap-south-1.elb.amazonaws.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: wisecow-service
+                port:
+                  number: 80
