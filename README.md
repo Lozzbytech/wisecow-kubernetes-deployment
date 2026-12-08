@@ -1,5 +1,7 @@
 # Wisecow Application – Kubernetes Deployment on AWS With TLS
 
+working project URL - https://a90d5f04399d541d5a8e04275f832486-1426783965.ap-south-1.elb.amazonaws.com/
+
 ## Project Overview
 This project demonstrates the containerisation and deployment of the Wisecow application on **Amazon EKS** using Docker, Kubernetes, TLS, Amazon ECR, and GitHub Actions.
 
