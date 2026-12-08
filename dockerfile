@@ -1,12 +1,12 @@
-# lightweight Debian base image
+# Lightweight Debian base image
 FROM debian:bookworm-slim
 
 # Install application dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends 
-    bash 
-    fortune-mod 
-    cowsay 
-    netcat-openbsd 
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash \
+    fortune-mod \
+    cowsay \
+    netcat-openbsd \
     && rm -rf /var/lib/apt/lists/*
 
 # Create non-root application user
@@ -19,7 +19,7 @@ WORKDIR /app
 COPY wisecow.sh .
 
 # Configure permissions
-RUN chmod +x wisecow.sh && 
+RUN chmod +x wisecow.sh && \
     chown -R wisecow:wisecow /app
 
 # Run application as non-root user
