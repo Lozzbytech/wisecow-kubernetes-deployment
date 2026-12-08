@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: wisecow
+  namespace: wisecow
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: wisecow
+
+  template:
+    metadata:
+      labels:
+        app: wisecow
+
+    spec:
+      containers:
+        - name: wisecow
+
+          image: 024534508687.dkr.ecr.ap-south-1.amazonaws.com/wisecow:v1
+
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 4499
+              name: http
+              protocol: TCP
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+
+            limits:
+              cpu: 250m
+              memory: 256Mi
