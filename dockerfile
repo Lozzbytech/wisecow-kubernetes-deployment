@@ -9,6 +9,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     netcat-openbsd \
     && rm -rf /var/lib/apt/lists/*
 
+# (cowsay installs to /usr/games)
+ENV PATH="/usr/games:${PATH}"
+
 # Create non-root application user
 RUN useradd --create-home --shell /bin/bash wisecow
 
