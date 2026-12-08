@@ -1,15 +1,16 @@
-# Lightweight Debian base image
+# Use lightweight Debian base image
 FROM debian:bookworm-slim
 
-# Install application dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    bash \
-    fortune-mod \
-    cowsay \
-    netcat-openbsd \
+# Install application dependencies and fortune database
+RUN apt-get update && apt-get install -y --no-install-recommends 
+    bash 
+    fortune-mod 
+    fortunes-min 
+    cowsay 
+    netcat-openbsd 
     && rm -rf /var/lib/apt/lists/*
 
-# (cowsay installs to /usr/games)
+# Add cowsay to PATH
 ENV PATH="/usr/games:${PATH}"
 
 # Create non-root application user
@@ -22,7 +23,7 @@ WORKDIR /app
 COPY wisecow.sh .
 
 # Configure permissions
-RUN chmod +x wisecow.sh && \
+RUN chmod +x wisecow.sh && 
     chown -R wisecow:wisecow /app
 
 # Run application as non-root user
