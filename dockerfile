@@ -2,12 +2,12 @@
 FROM debian:bookworm-slim
 
 # Install application dependencies and fortune database
-RUN apt-get update && apt-get install -y --no-install-recommends 
-    bash 
-    fortune-mod 
-    fortunes-min 
-    cowsay 
-    netcat-openbsd 
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash \
+    fortune-mod \
+    fortunes-min \
+    cowsay \
+    netcat-openbsd \
     && rm -rf /var/lib/apt/lists/*
 
 # Add cowsay to PATH
@@ -23,7 +23,7 @@ WORKDIR /app
 COPY wisecow.sh .
 
 # Configure permissions
-RUN chmod +x wisecow.sh && 
+RUN chmod +x wisecow.sh && \
     chown -R wisecow:wisecow /app
 
 # Run application as non-root user
